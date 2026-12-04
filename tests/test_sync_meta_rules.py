@@ -59,6 +59,20 @@ class MetaSyncTests(unittest.TestCase):
         self.assertNotIn("PROCESS-NAME,Messenger.exe", clash)
         self.assertFalse(self.sync())
 
+    def test_new_ai_domain_is_excluded_without_removing_shared_parent(self):
+        url = 'https://example.test/ai.list'
+        (self.root / 'rules/ai_sources.json').write_text(json.dumps({'sources': [
+            {'name': 'MetaAI', 'url': url, 'format': 'classical-text'}]}), encoding='utf-8')
+        self.data[url] = 'DOMAIN-SUFFIX,new-ai.meta.com\nDOMAIN,one-ai.meta.com\n'
+        self.data[self.sources[0]['url']] += ('  - DOMAIN-SUFFIX,new-ai.meta.com\n'
+            '  - DOMAIN,api.new-ai.meta.com\n  - DOMAIN,one-ai.meta.com\n')
+        self.sync()
+        output = parse_text_rules((self.root / 'Surge/Meta.list').read_text(), 'Surge')
+        self.assertIn('DOMAIN-SUFFIX,meta.com', output)
+        self.assertNotIn('DOMAIN-SUFFIX,new-ai.meta.com', output)
+        self.assertNotIn('DOMAIN,api.new-ai.meta.com', output)
+        self.assertNotIn('DOMAIN,one-ai.meta.com', output)
+
     def test_upstream_failure_preserves_last_good_version(self):
         self.sync()
         before = (self.root / "Meta_No_Resolve.yaml").read_bytes()

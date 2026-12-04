@@ -11,7 +11,8 @@ import sys
 import tempfile
 
 # Reuse the already tested AI-sync downloader and strict validation primitives.
-from sync_ai_rules import fetch_text, normalize_rule, SyncError, parse_payload, parse_text_rules
+from sync_ai_rules import (fetch_text, normalize_rule, SyncError, parse_payload, parse_text_rules,
+                           family_ai_domains, covered_by_ai_domain)
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
@@ -145,9 +146,11 @@ def synchronize(root=ROOT, fetcher=fetch_text):
     sources = read_sources(root)
     with ThreadPoolExecutor(max_workers=min(5, len(sources))) as pool:
         texts = list(pool.map(fetcher, [s["url"] for s in sources]))
+    ai_domains = family_ai_domains(root, {'Gemini', 'GoogleAI'}, fetcher)
     groups = []
     for source, text in zip(sources, texts):
-        rules = [r for r in parse_rules(text, source) if not is_google_ai_rule(r)]
+        rules = [r for r in parse_rules(text, source)
+                 if not is_google_ai_rule(r) and not covered_by_ai_domain(r, ai_domains)]
         if not rules:
             raise SyncError(f"{source['name']}: empty after AI exclusion")
         groups.append((source["name"], rules))

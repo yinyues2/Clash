@@ -115,6 +115,33 @@ def parse_text_rules(text, label):
 
 def parse_source(text, source):
     format_name = source.get('format', 'clash-yaml')
+    if source.get('domain_only'):
+        if len(text.encode('utf-8')) > MAX_BYTES:
+            raise SyncError('Source is too large')
+        if format_name == 'clash-yaml':
+            document = yaml.load(text, Loader=UniqueLoader)
+            if not isinstance(document, dict) or set(document) != {'payload'} or not isinstance(document['payload'], list):
+                raise SyncError('Invalid YAML payload')
+            raw = document['payload']
+        elif format_name == 'classical-text':
+            raw = [line.strip() for line in text.lstrip('\ufeff').splitlines()
+                   if line.strip() and not line.lstrip().startswith(('#', '//', ';'))]
+        else:
+            raise SyncError('Unsupported source format')
+        if len(raw) > MAX_RULES:
+            raise SyncError('Unexpected rule count')
+        selected = set()
+        for rule in raw:
+            if not isinstance(rule, str):
+                raise SyncError('Non-text rule in source')
+            kind = rule.split(',', 1)[0].strip()
+            if kind in ('DOMAIN', 'DOMAIN-SUFFIX'):
+                selected.add(normalize_rule(rule))
+            elif kind not in {'DOMAIN-KEYWORD', 'DOMAIN-REGEX', 'PROCESS-NAME', 'IP-CIDR', 'IP-CIDR6', 'IP-ASN'}:
+                raise SyncError(f'Unsupported source rule: {rule!r}')
+        if not selected:
+            raise SyncError('No portable domain rules in source')
+        return sorted(selected)
     if format_name == 'clash-yaml':
         return parse_payload(text, source['name'])
     if format_name == 'classical-text':
@@ -158,7 +185,7 @@ def load_sources(path):
         raise SyncError('Expected 1 to 20 explicitly configured sources')
     names, urls = set(), set()
     for source in sources:
-        if not isinstance(source, dict) or not {'name', 'url'} <= set(source) or set(source) - {'name', 'url', 'format', 'include_domains', 'required_domains', 'exclude_domains', 'narrow_parent_suffixes'}:
+        if not isinstance(source, dict) or not {'name', 'url'} <= set(source) or set(source) - {'name', 'url', 'format', 'include_domains', 'required_domains', 'exclude_domains', 'narrow_parent_suffixes', 'domain_only', 'exclude_exact_domains'}:
             raise SyncError('Each source needs name, url, and an optional format')
         if not isinstance(source.get('format', 'clash-yaml'), str) or source.get('format', 'clash-yaml') not in SOURCE_FORMATS:
             raise SyncError('Unsupported source format')
@@ -169,7 +196,9 @@ def load_sources(path):
             raise SyncError('Source URL must be a string')
         if 'narrow_parent_suffixes' in source and (type(source['narrow_parent_suffixes']) is not bool or not source.get('include_domains')):
             raise SyncError(f'{name}: narrowing requires an explicit domain scope')
-        for option in ('include_domains', 'required_domains', 'exclude_domains'):
+        if 'domain_only' in source and type(source['domain_only']) is not bool:
+            raise SyncError(f'{name}: domain_only must be boolean')
+        for option in ('include_domains', 'required_domains', 'exclude_domains', 'exclude_exact_domains'):
             if option in source:
                 values = source[option]
                 if not isinstance(values, list) or not 1 <= len(values) <= 100:
@@ -218,12 +247,47 @@ def select_upstream_rules(rules, source):
         selected = [rule for rule in selected if not any(
             rule.split(',', 2)[1] == root or rule.split(',', 2)[1].endswith('.' + root)
             for root in excluded)]
+    exact_excluded = set(source.get('exclude_exact_domains', []))
+    if exact_excluded:
+        selected = [rule for rule in selected if not (rule.startswith('DOMAIN,') and rule.split(',', 1)[1] in exact_excluded)]
     if not selected:
         raise SyncError(f"{source['name']}: no permitted upstream rules remain")
     for hostname in source.get('required_domains', []):
         if not any(domain_rule_matches(rule, hostname) for rule in selected):
             raise SyncError(f"{source['name']}: required core domain missing: {hostname}")
     return selected
+
+
+def family_ai_domains(root, names, fetcher):
+    """Read the same live dedicated AI sources used by the AI merger.
+
+    Family generators need not wait for a previous AI output commit.
+    No broad parent suffix is removed merely because a child is AI.
+    """
+    path = Path(root) / 'rules/ai_sources.json'
+    if not path.exists():
+        return set()
+    sources = [s for s in load_sources(path) if s['name'] in names]
+    domains = set()
+    for source in sources:
+        rules = select_upstream_rules(parse_source(fetcher(source['url']), source), source)
+        domains.update(r for r in rules if r.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,')))
+    return domains
+
+
+def covered_by_ai_domain(rule, ai_domains):
+    kind, value = rule.split(',', 2)[:2]
+    if kind not in ('DOMAIN', 'DOMAIN-SUFFIX'):
+        return False
+    value = value.lower()
+    for ai in ai_domains:
+        ak, av = ai.split(',', 1)
+        av = av.lower()
+        if ak == 'DOMAIN-SUFFIX' and (value == av or value.endswith('.' + av)):
+            return True
+        if ak == 'DOMAIN' and kind == 'DOMAIN' and value == av:
+            return True
+    return False
 
 
 def render(groups, sources, surge=False):

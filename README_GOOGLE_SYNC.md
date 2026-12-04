@@ -16,7 +16,7 @@ Surge（独立仓库镜像的原生文本）：
 https://raw.githubusercontent.com/yinyues2/surge/main/Google.list
 ```
 
-Clash 策略组名称、rules 的排列顺序、`path` 和 `interval` 不必改，只需将 Google rule-provider 的 `url` 切到上述自己的仓库。**继续让 AI 优先于 Google。** 单独的 AI 专用域名从 Google 生成规则中排除；`DOMAIN-KEYWORD,google`、`DOMAIN-SUFFIX,google.com` 和 `DOMAIN-SUFFIX,googleapis.com` 属于通用 Google 匹配项，无法仅凭域名静态规则保证 AI 请求完全无重叠，必须依赖 AI 优先匹配。不要把 Google 放到 AI 前面。
+Clash 策略组名称、rules 的排列顺序、`path` 和 `interval` 不必改，只需将 Google rule-provider 的 `url` 切到上述自己的仓库。**继续让 AI 优先于 Google。** 单独的 AI 专用域名从 Google 生成规则中排除（运行时直接读取 AI 清单中 Gemini、GoogleAI 专项上游，再叠加既有排除规则）；`DOMAIN-KEYWORD,google`、`DOMAIN-SUFFIX,google.com` 和 `DOMAIN-SUFFIX,googleapis.com` 属于通用 Google 匹配项，无法仅凭域名静态规则保证 AI 请求完全无重叠，必须依赖 AI 优先匹配。不要把 Google 放到 AI 前面。
 
 ## 维护方式
 

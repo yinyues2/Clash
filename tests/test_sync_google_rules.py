@@ -43,6 +43,20 @@ class GoogleSyncTests(unittest.TestCase):
         self.assertNotIn("DOMAIN-SUFFIX,deepmind.com", cl)
         self.assertNotIn("PROCESS-NAME,GoogleDriveFS.exe", cl)
         self.assertFalse(self.run_sync())
+    def test_new_ai_domain_is_excluded_without_removing_shared_parent(self):
+        url = 'https://example.test/ai.list'
+        (self.root / 'rules/ai_sources.json').write_text(json.dumps({'sources': [
+            {'name': 'GoogleAI', 'url': url, 'format': 'classical-text'}]}), encoding='utf-8')
+        self.data[url] = 'DOMAIN-SUFFIX,new-ai.google.com\nDOMAIN,one-ai.google.com\n'
+        self.data[self.sources[0]['url']] += ('  - DOMAIN-SUFFIX,new-ai.google.com\n'
+            '  - DOMAIN,api.new-ai.google.com\n  - DOMAIN,one-ai.google.com\n')
+        self.run_sync()
+        output = parse_text_rules((self.root / 'Surge/Google.list').read_text(), 'Surge')
+        self.assertIn('DOMAIN-SUFFIX,google.com', output)
+        self.assertNotIn('DOMAIN-SUFFIX,new-ai.google.com', output)
+        self.assertNotIn('DOMAIN,api.new-ai.google.com', output)
+        self.assertNotIn('DOMAIN,one-ai.google.com', output)
+
     def test_failed_upstream_keeps_previous_files(self):
         self.run_sync()
         p = self.root / "Google_No_Resolve.yaml"

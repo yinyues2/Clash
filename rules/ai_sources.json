@@ -3,22 +3,39 @@
     {
       "name": "OpenAI",
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI_No_Resolve.yaml",
-      "include_domains": [
+      "required_domains": [
         "openai.com",
-        "chatgpt.com",
-        "chatgpt.livekit.cloud",
-        "ai.com",
-        "oaistatic.com",
-        "oaiusercontent.com",
-        "openaiapi-site.azureedge.net",
-        "openaicom.imgix.net",
-        "chat.openai.com.cdn.cloudflare.net",
-        "openai-api.arkoselabs.com",
-        "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
-        "openaicomproductionae4b.blob.core.windows.net",
-        "production-openaicom-storage.azureedge.net",
-        "host.livekit.cloud",
-        "turn.livekit.cloud"
+        "chatgpt.com"
+      ],
+      "domain_only": true,
+      "exclude_domains": [
+        "algolia.net",
+        "auth0.com",
+        "client-api.arkoselabs.com",
+        "events.statsigapi.net",
+        "featuregates.org",
+        "identrust.com",
+        "intercom.io",
+        "intercomcdn.com",
+        "launchdarkly.com",
+        "observeit.net",
+        "segment.io",
+        "sentry.io",
+        "stripe.com",
+        "api.statsig.com",
+        "browser-intake.datadoghq.com",
+        "static.cloudflareinsights.com",
+        "challenges.cloudflare.com",
+        "statsigapi.net"
+      ]
+    },
+    {
+      "name": "MetaOpenAI",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/openai.list",
+      "format": "classical-text",
+      "domain_only": true,
+      "exclude_domains": [
+        "browser-intake.datadoghq.com"
       ],
       "required_domains": [
         "openai.com",
@@ -28,28 +45,20 @@
     {
       "name": "Claude",
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude_No_Resolve.yaml",
-      "include_domains": [
-        "anthropic.com",
-        "claude.ai"
-      ],
       "required_domains": [
         "claude.ai"
-      ]
+      ],
+      "domain_only": true
     },
     {
       "name": "Gemini",
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini_No_Resolve.yaml",
-      "include_domains": [
-        "ai.google.dev",
-        "alkalimakersuite-pa.clients6.google.com",
-        "makersuite.google.com",
-        "bard.google.com",
-        "gemini.google.com",
-        "generativeai.google",
-        "proactivebackend-pa.googleapis.com"
-      ],
       "required_domains": [
         "gemini.google.com"
+      ],
+      "domain_only": true,
+      "exclude_domains": [
+        "apis.google.com"
       ]
     },
     {
@@ -64,6 +73,41 @@
         "api.microsoftapp.net",
         "edgeservices.bing.com",
         "bing-shopping.microsoft-falcon.io"
+      ],
+      "required_domains": [
+        "copilot.microsoft.com"
+      ]
+    },
+    {
+      "name": "VPSCopilot",
+      "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/copilot.list",
+      "format": "classical-text",
+      "domain_only": true,
+      "exclude_domains": [
+        "algolia.net",
+        "auth0.com",
+        "client-api.arkoselabs.com",
+        "events.statsigapi.net",
+        "featuregates.org",
+        "identrust.com",
+        "intercom.io",
+        "intercomcdn.com",
+        "launchdarkly.com",
+        "observeit.net",
+        "segment.io",
+        "sentry.io",
+        "stripe.com",
+        "api.statsig.com",
+        "browser-intake.datadoghq.com",
+        "static.cloudflareinsights.com",
+        "challenges.cloudflare.com",
+        "statsigapi.net",
+        "location.microsoft.com",
+        "odc.officeapps.live.com",
+        "api.msn.com",
+        "assets.msn.com",
+        "in.appcenter.ms",
+        "self.events.data.microsoft.com"
       ],
       "required_domains": [
         "copilot.microsoft.com"
@@ -133,6 +177,9 @@
       ],
       "exclude_domains": [
         "atmeta.com"
+      ],
+      "exclude_exact_domains": [
+        "developer.meta.com"
       ]
     },
     {

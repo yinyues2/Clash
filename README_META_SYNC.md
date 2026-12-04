@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/yinyues2/surge/main/Meta.list
 - `llama.com`、`llamameta.net`、`muse.ai`
 - 已知 AI 专用子域名 `ai.meta.com`、`aidemos.meta.com`、`ai.developer.meta.com`、`llama.developer.meta.com`
 
-通用企业域名 `meta.com`、`atmeta.com` 及部分共享 IP 不能在域名/IP 级别完美区分 AI 与非 AI。现有 AI 规则也收录 `atmeta.com` 和部分 Meta 子域名，因此应由优先级更高的 AI 规则先命中；请勿把 Meta 置于 AI 之前。此工作流不改变现有 AI、Google 规则。
+生成 Meta 规则时还直接读取 AI 清单中的 MetaAI 专项上游，动态排除明确 AI 域名。通用企业域名 `meta.com`、`atmeta.com` 及部分共享 IP 不能在域名/IP 级别完美区分 AI 与非 AI。通用 `atmeta.com` 保留给 Meta，AI 专用子域名由优先级更高的 AI 规则先命中；请勿把 Meta 置于 AI 之前。此工作流不改变现有 AI、Google 规则。
 
 ## GitHub Actions
 

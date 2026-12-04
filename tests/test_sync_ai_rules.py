@@ -316,6 +316,23 @@ class SyncTests(unittest.TestCase):
                     self.run_sync()
                 self.assert_outputs_unchanged(original)
 
+    def test_dedicated_domain_source_follows_new_domains(self):
+        source = {'name': 'OpenAI', 'format': 'classical-text',
+                  'domain_only': True, 'exclude_domains': ['shared.example'],
+                  'exclude_exact_domains': ['developer.example']}
+        raw = ('DOMAIN-SUFFIX,new-ai.example\nDOMAIN,api.new-ai.example\n'
+               'DOMAIN-SUFFIX,shared.example\nDOMAIN,developer.example\n'
+               'DOMAIN,ai.developer.example\nDOMAIN-REGEX,^foo.*$\n'
+               'IP-ASN,14061,no-resolve\nPROCESS-NAME,ChatGPT.exe\n')
+        rules = sync.select_upstream_rules(sync.parse_source(raw, source), source)
+        self.assertEqual(set(rules), {'DOMAIN-SUFFIX,new-ai.example',
+                         'DOMAIN,api.new-ai.example', 'DOMAIN,ai.developer.example'})
+        with self.assertRaises(sync.SyncError):
+            sync.parse_source(raw + 'MATCH,DIRECT\n', source)
+        self.assertTrue(sync.covered_by_ai_domain('DOMAIN,api.new-ai.example', rules))
+        self.assertFalse(sync.covered_by_ai_domain('DOMAIN-SUFFIX,example', rules))
+        self.assertFalse(sync.covered_by_ai_domain('DOMAIN-SUFFIX,ai.developer.example', rules))
+
     def test_scoped_parent_suffix_and_exclusions(self):
         source = {'name': 'WorkBuddy', 'include_domains': ['workbuddy.woa.com', 'codebuddy.work'],
                   'narrow_parent_suffixes': True, 'required_domains': ['mp.workbuddy.woa.com']}
