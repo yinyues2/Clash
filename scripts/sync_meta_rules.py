@@ -140,6 +140,9 @@ def synchronize(root=ROOT, fetcher=fetch_text):
     new = parse_payload(clash, "Meta Clash output")
     if new != parse_text_rules(surge, "Meta Surge output"):
         raise SyncError("Clash/Surge Meta output mismatch")
+    from audit_rules import audit_family, cross_family
+    audit_family('Meta', sources, texts, groups, is_meta_ai_rule, ai_domains, clash, surge, normalize_rule)
+    cross_family(root, 'Meta', new, normalize_rule)
     if len(new) < MIN_RULES or not REQUIRED.issubset(new):
         raise SyncError("Meta baseline too small or missing core rules")
     output = root / "Meta_No_Resolve.yaml"

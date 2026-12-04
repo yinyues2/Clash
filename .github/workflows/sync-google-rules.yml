@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/sync-google-rules.yml'
+      - 'scripts/audit_rules.py'
+      - 'tests/test_audit_rules.py'
       - 'scripts/publish_rules.sh'
       - 'scripts/sync_ai_rules.py'
       - 'rules/ai_sources.json'
@@ -56,6 +58,9 @@ jobs:
       - name: Test Google merger
         run: |
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_sync_google_rules.py' -v
+
+      - name: Test independent coverage and overlap audit
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_audit_rules.py' -v
 
       - name: Generate Google and Surge outputs
         run: python scripts/sync_google_rules.py

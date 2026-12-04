@@ -148,6 +148,9 @@ def synchronize(root=ROOT, fetcher=fetch_text):
     current = parse_payload(clash, "Finance Clash")
     if len(current) < MIN_RULES or current != parse_text_rules(surge, "Finance Surge"):
         raise SyncError("Finance outputs too small or different")
+    from audit_rules import audit_finance, cross_family
+    audit_finance(services, sources, fetched, counts, clash, surge, normalize_rule)
+    cross_family(root, 'Finance', current, normalize_rule)
     for service in services:
         if "DOMAIN-SUFFIX," + service["roots"][0] not in current:
             raise SyncError(f"Missing primary domain for {service['name']}")

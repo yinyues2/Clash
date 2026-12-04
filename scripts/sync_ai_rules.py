@@ -368,6 +368,9 @@ def synchronize(root=ROOT, fetcher=fetch_text, allow_large_removal=False):
     common_rules = parse_payload(current, 'generated Clash output')
     if common_rules != parse_text_rules(surge_current, 'generated Surge output'):
         raise SyncError('Clash and Surge rule sets differ')
+    from audit_rules import audit_ai, cross_family
+    audit_ai(sources, texts, groups[:-1], groups[-1][1], current, surge_current, normalize_rule)
+    cross_family(root, 'AI', common_rules, normalize_rule)
     unique_count = len(common_rules)
     previous = output.read_text(encoding='utf-8') if output.exists() else ''
     check_removals(previous, current, groups, allow_large_removal)

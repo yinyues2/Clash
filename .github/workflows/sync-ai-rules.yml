@@ -10,6 +10,8 @@ on:
       - main
     paths:
       - '.github/workflows/sync-ai-rules.yml'
+      - 'scripts/audit_rules.py'
+      - 'tests/test_audit_rules.py'
       - 'scripts/publish_rules.sh'
       - 'scripts/sync_ai_rules.py'
       - 'rules/ai_sources.json'
@@ -57,7 +59,10 @@ jobs:
       - name: Run validation tests
         run: |
           test -f tests/test_sync_ai_rules.py
-          python -m unittest discover -s tests -p 'test_sync_ai_rules.py' -v
+          PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_sync_ai_rules.py' -v
+
+      - name: Test independent coverage and overlap audit
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_audit_rules.py' -v
 
       - name: Generate AI rules
         run: python scripts/sync_ai_rules.py

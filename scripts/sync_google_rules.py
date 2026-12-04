@@ -159,6 +159,9 @@ def synchronize(root=ROOT, fetcher=fetch_text):
     new = parse_payload(clash, "Google Clash output")
     if new != parse_text_rules(surge, "Google Surge output"):
         raise SyncError("Clash/Surge Google output mismatch")
+    from audit_rules import audit_family, cross_family
+    audit_family('Google', sources, texts, groups, is_google_ai_rule, ai_domains, clash, surge, normalize_rule)
+    cross_family(root, 'Google', new, normalize_rule)
     if len(new) < MIN_RULES or not REQUIRED.issubset(new):
         raise SyncError("Google baseline too small or missing core rules")
     output = root / "Google_No_Resolve.yaml"
