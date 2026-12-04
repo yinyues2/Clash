@@ -1,0 +1,56 @@
+name: MagicRule public index connectivity probe
+
+on:
+  push:
+    branches:
+      - 'diagnostic/magicrule-index-20261204'
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check public Surge index once without retries or redirects
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          import urllib.error
+
+          url = "https://magicrule.pages.dev/data/index/Surge.json"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          request = urllib.request.Request(url, headers={
+              "User-Agent": "PersonalRuleIndexCheck/1.0",
+              "Accept": "application/json",
+          })
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=20) as response:
+                  print("HTTP status:", response.status)
+                  print("Content-Type:", response.headers.get("Content-Type", ""))
+                  print("RateLimit-Limit:", response.headers.get("RateLimit-Limit", response.headers.get("X-RateLimit-Limit", "not advertised")))
+                  print("RateLimit-Remaining:", response.headers.get("RateLimit-Remaining", response.headers.get("X-RateLimit-Remaining", "not advertised")))
+                  data = response.read(4 * 1024 * 1024 + 1)
+              if len(data) > 4 * 1024 * 1024:
+                  raise ValueError("Index exceeds size limit")
+              index = json.loads(data)
+              if not isinstance(index, dict) or index.get("client") not in (None, "Surge") or not isinstance(index.get("rules"), list) or not index["rules"]:
+                  raise ValueError("Not a valid nonempty Surge rule index")
+              names = {"OpenAI", "Claude", "Gemini", "Copilot", "Google", "YouTube", "Meta", "Facebook", "Instagram", "WhatsApp", "Crypto", "Cryptocurrency", "OKX", "Binance", "PayPal", "Bitget", "MEXC", "Pionex", "Phantom", "MetaMask", "BingX", "imToken", "TokenPocket", "Rabby", "TronLink", "Revolut", "Payoneer", "Wirex", "KAST"}
+              print("Valid catalog entries:", len(index["rules"]))
+              for rule in index["rules"]:
+                  if isinstance(rule, dict) and rule.get("name") in names:
+                      print("Candidate:", json.dumps({"name": rule["name"], "updated": rule.get("rule_updated_at")}, ensure_ascii=True))
+          except urllib.error.HTTPError as error:
+              print("HTTP status:", error.code)
+              print("Retry-After:", error.headers.get("Retry-After", "not advertised"))
+              print("Access not available; no retry or alternate host attempted.")
+              raise SystemExit(1)
+          except (OSError, ValueError) as error:
+              print("Index unavailable or invalid:", str(error))
+              raise SystemExit(1)
+          PY
