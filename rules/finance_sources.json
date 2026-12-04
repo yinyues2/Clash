@@ -318,6 +318,143 @@
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OKX/OKX_No_Resolve.yaml",
       "format": "clash-yaml",
       "service": "OKX"
+    },
+    {
+      "name": "RkitBitget",
+      "url": "https://raw.githubusercontent.com/lucere30/rkit/main/lq/generated/bitget.list",
+      "format": "classical-text",
+      "service": "Bitget",
+      "reviewed_domains": [
+        "bitget.com",
+        "bgstatic.com",
+        "bitkeep.com",
+        "gurenla.com",
+        "noxiaohao.com"
+      ],
+      "required_domains": [
+        "bitget.com"
+      ]
+    },
+    {
+      "name": "LeiyuMEXC",
+      "url": "https://raw.githubusercontent.com/LeiyuG/Surge/main/rules/Mexc.list",
+      "format": "classical-text",
+      "service": "MEXC",
+      "reviewed_domains": [
+        "mexc.com",
+        "mexc.co",
+        "mexcsensors.com",
+        "mexc.fm"
+      ],
+      "required_domains": [
+        "mexc.com"
+      ]
+    },
+    {
+      "name": "NightyinMEXC",
+      "url": "https://raw.githubusercontent.com/nightyin/rules/main/mexc.list",
+      "format": "classical-text",
+      "service": "MEXC",
+      "reviewed_domains": [
+        "mexc.com",
+        "mexc.co",
+        "mexc.fm",
+        "mexcsensors.com"
+      ],
+      "required_domains": [
+        "mexc.com"
+      ]
+    },
+    {
+      "name": "LeiyuPionex",
+      "url": "https://raw.githubusercontent.com/LeiyuG/Surge/main/rules/Pionex.list",
+      "format": "classical-text",
+      "service": "Pionex",
+      "reviewed_domains": [
+        "pionex.com",
+        "picol.com"
+      ],
+      "required_domains": [
+        "pionex.com"
+      ]
+    },
+    {
+      "name": "HrulesCryptoCom",
+      "url": "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/rules/crypto-com.yaml",
+      "format": "clash-yaml",
+      "service": "CryptoCom",
+      "reviewed_domains": [
+        "crypto.com"
+      ],
+      "required_domains": [
+        "crypto.com"
+      ]
+    },
+    {
+      "name": "LxpMetaMask",
+      "url": "https://raw.githubusercontent.com/Lxp1986/rules-and-scripts/master/surge/metamask/metamask.list",
+      "format": "classical-text",
+      "service": "MetaMask",
+      "reviewed_domains": [
+        "metamask.io",
+        "infura.io",
+        "infura-ipfs.io"
+      ],
+      "required_domains": [
+        "metamask.io"
+      ]
+    },
+    {
+      "name": "HrulesPhantom",
+      "url": "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/rules/phantom.yaml",
+      "format": "clash-yaml",
+      "service": "Phantom",
+      "reviewed_domains": [
+        "phantom.app",
+        "phantom.com"
+      ],
+      "required_domains": [
+        "phantom.app"
+      ]
+    },
+    {
+      "name": "RepczTronLink",
+      "url": "https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/TronLink.list",
+      "format": "classical-text",
+      "service": "TronLink",
+      "reviewed_domains": [
+        "tronlink.org",
+        "tronlink-images.s3.us-east-2.amazonaws.com"
+      ],
+      "required_domains": [
+        "tronlink.org"
+      ]
+    },
+    {
+      "name": "InamplaRevolut",
+      "url": "https://raw.githubusercontent.com/Inampla/proxy-rules/main/shadowrocket/rules/Revolut.list",
+      "format": "classical-text",
+      "service": "Revolut",
+      "reviewed_domains": [
+        "revolut.com",
+        "revolut.me"
+      ],
+      "required_domains": [
+        "revolut.com"
+      ]
+    },
+    {
+      "name": "HrulesPayoneer",
+      "url": "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/rules/payoneer.yaml",
+      "format": "clash-yaml",
+      "service": "Payoneer",
+      "reviewed_domains": [
+        "payoneer.com",
+        "payoneer.com.cn"
+      ],
+      "required_domains": [
+        "payoneer.com"
+      ]
     }
   ]
 }

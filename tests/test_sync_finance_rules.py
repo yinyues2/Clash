@@ -24,6 +24,10 @@ class FinanceRulesTests(unittest.TestCase):
                 body = "payload:\n  - DOMAIN-SUFFIX,bybit.com\n  - DOMAIN-SUFFIX,unrelated-bank.example\n  - PROCESS-NAME,Binance.exe\n"
             if source.get("service"):
                 body = body.replace("DOMAIN-SUFFIX,unrelated-bank.example", "DOMAIN-SUFFIX,bybit.com")
+            if source.get("reviewed_domains"):
+                body = "\n".join("DOMAIN-SUFFIX," + d for d in source["required_domains"]) + "\n"
+                if source["format"] == "clash-yaml":
+                    body = "payload:\n" + "".join("  - " + line + "\n" for line in body.splitlines())
             self.responses[source["url"]] = body
 
     def run_sync(self):
@@ -49,6 +53,19 @@ class FinanceRulesTests(unittest.TestCase):
         rules = parse_text_rules((self.root / "Surge/Finance.list").read_text(), "Surge")
         for domain in ("okx.ac", "okx.cab", "okx.com.cdn.cloudflare.net"):
             self.assertIn("DOMAIN-SUFFIX," + domain, rules)
+
+    def test_reviewed_community_source_flags_unverified_domains(self):
+        source = next(s for s in self.config["sources"] if s["name"] == "NightyinMEXC")
+        self.responses[source["url"]] = "DOMAIN-SUFFIX,mexc.com\nDOMAIN-SUFFIX,mexc.fm\nDOMAIN-SUFFIX,unverified-finance.example\n"
+        self.run_sync()
+        rules = parse_text_rules((self.root / "Surge/Finance.list").read_text(), "Surge")
+        self.assertIn("DOMAIN-SUFFIX,mexc.fm", rules)
+        self.assertNotIn("DOMAIN-SUFFIX,unverified-finance.example", rules)
+        before = (self.root / "Surge/Finance.list").read_bytes()
+        self.responses[source["url"]] = "DOMAIN-SUFFIX,mexc.fm\n"
+        with self.assertRaises(SyncError):
+            self.run_sync()
+        self.assertEqual(before, (self.root / "Surge/Finance.list").read_bytes())
 
     def test_bad_upstream_keeps_previous_files(self):
         self.run_sync()

@@ -44,6 +44,15 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertIn("mixed source", rejected["DOMAIN-SUFFIX,notokx.com"])
         self.assertIn("domain-only", rejected["PROCESS-NAME,app.exe"])
 
+    def test_community_finance_scope_explains_unverified_aliases(self):
+        source = {"name": "NewMEXC", "format": "classical-text", "service": "MEXC",
+                  "reviewed_domains": ["mexc.com", "mexc.fm"]}
+        raw = "DOMAIN-SUFFIX,mexc.com\nDOMAIN,api.mexc.fm\nDOMAIN-SUFFIX,unverified.example\n"
+        _, expected, rejected = finance_expected(raw, source, normalize_rule,
+                                                [{"name": "MEXC", "roots": ["mexc.com"]}])
+        self.assertEqual(expected, {"DOMAIN-SUFFIX,mexc.com", "DOMAIN,api.mexc.fm"})
+        self.assertEqual(rejected["DOMAIN-SUFFIX,unverified.example"], "new/community source domain needs review")
+
     def test_ai_missing_new_domain_is_rejected_even_if_formats_agree(self):
         source = {"name": "AIExample", "format": "classical-text", "domain_only": True,
                   "exclude_domains": ["shared.example"]}

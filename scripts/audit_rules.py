@@ -126,10 +126,13 @@ def finance_expected(text, source, normalize, services):
     raw = raw_entries(text, source)
     rules, rejected = normalize_entries(raw, normalize, domain_only=True, lowercase=True)
     dedicated = source.get("service")
+    scope = set(source.get("reviewed_domains", []))
     roots = {root for service in services for root in service["roots"]}
     expected = set()
     for rule in rules:
-        if dedicated or in_scope(parts(rule)[1], roots):
+        if dedicated and scope and not in_scope(parts(rule)[1], scope):
+            rejected[rule] = "new/community source domain needs review"
+        elif dedicated or in_scope(parts(rule)[1], roots):
             expected.add(rule)
         else:
             rejected[rule] = "outside selected financial service scope (mixed source)"
@@ -222,6 +225,11 @@ def audit_finance(services, sources, texts, counts, clash, surge, normalize):
         if counts.get(source["name"]) != len(rules):
             raise AuditError(f"Finance {source['name']}: eligible source count differs")
         records.append(audit_source(source["name"], raw, rules, rejected))
+        pending = [rule for rule, reason in rejected.items() if reason == "new/community source domain needs review"]
+        if pending:
+            msg = f"{source['name']}: {len(pending)} community-source domains outside reviewed scope; inspect AUDIT EXCLUDED entries"
+            print("::warning::" + msg)
+            summary([msg])
         expected.update(rules)
     audit_output("Finance", expected, clash, surge, normalize)
     coverage_summary("Finance", records, expected)
