@@ -10,6 +10,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/sync-google-rules.yml'
+      - 'scripts/publish_rules.sh'
+      - 'scripts/sync_ai_rules.py'
+      - 'rules/ai_sources.json'
       - 'scripts/sync_google_rules.py'
       - 'rules/google_sources.json'
       - 'tests/test_sync_google_rules.py'
@@ -37,7 +40,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: true
 
       - name: Set up Python
@@ -57,24 +60,6 @@ jobs:
       - name: Generate Google and Surge outputs
         run: python scripts/sync_google_rules.py
 
-      - name: Commit and push changed rule sets
+      - name: Publish validated Google outputs with safe retry
         timeout-minutes: 3
-        run: |
-          set -euo pipefail
-          output_files=(Google_No_Resolve.yaml Surge/Google.list)
-          git add -- "${output_files[@]}"
-          if git diff --cached --quiet -- "${output_files[@]}"; then
-            echo 'Google rules unchanged; no commit.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git diff --cached --check -- "${output_files[@]}"
-          git fetch --no-tags origin refs/heads/main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
-            echo '::error::main changed during generation; rerun to avoid stale output.'
-            exit 1
-          fi
-          git -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit --only -m 'chore: update Google and YouTube rules' -- "${output_files[@]}"
-          git push origin HEAD:refs/heads/main
-          echo 'Published Google_No_Resolve.yaml and Surge/Google.list.' >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/publish_rules.sh clash Google

@@ -10,6 +10,7 @@ on:
       - main
     paths:
       - '.github/workflows/sync-ai-rules.yml'
+      - 'scripts/publish_rules.sh'
       - 'scripts/sync_ai_rules.py'
       - 'rules/ai_sources.json'
       - 'rules/ai_custom.yaml'
@@ -40,7 +41,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: true
 
       - name: Set up Python
@@ -61,31 +62,6 @@ jobs:
       - name: Generate AI rules
         run: python scripts/sync_ai_rules.py
 
-      - name: Commit and push changed AI rules outputs
+      - name: Publish validated AI outputs with safe retry
         timeout-minutes: 3
-        run: |
-          set -euo pipefail
-          output_files=(AI_No_Resolve.yaml Surge/AI.list)
-
-          git add -- "${output_files[@]}"
-          if git diff --cached --quiet -- "${output_files[@]}"; then
-            printf '%s\n' 'AI rules are unchanged; no commit was created.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git diff --cached --check -- "${output_files[@]}"
-
-          # Never publish a result generated from a superseded main branch.
-          git fetch --no-tags origin refs/heads/main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
-            printf '%s\n' '::error::main changed while rules were generated. Re-run this workflow against the latest main branch.'
-            exit 1
-          fi
-
-          git -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit --only -m 'chore: update AI rules' -- "${output_files[@]}"
-
-          # A concurrent push or branch protection must fail normally.
-          # Do not force-push or rebase a result generated from older inputs.
-          git push origin HEAD:refs/heads/main
-          printf '%s\n' 'Updated AI_No_Resolve.yaml and Surge/AI.list on main.' >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/publish_rules.sh clash AI
