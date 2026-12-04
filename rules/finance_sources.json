@@ -232,72 +232,92 @@
     {
       "name": "MetaBinance",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/binance.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "Binance"
     },
     {
       "name": "MetaBybit",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bybit.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "Bybit"
     },
     {
       "name": "MetaOkx",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/okx.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "OKX"
     },
     {
       "name": "MetaGateio",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/gateio.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "Gate"
     },
     {
       "name": "MetaHuobi",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/huobi.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "HTX"
     },
     {
       "name": "MetaKucoin",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/kucoin.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "KuCoin"
     },
     {
       "name": "MetaRedotpay",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/redotpay.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "RedotPay"
     },
     {
       "name": "MetaOnekey",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/onekey.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "OneKey"
     },
     {
       "name": "MetaTrustwallet",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/trustwallet.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "TrustWallet"
     },
     {
       "name": "MetaSafepal",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/safepal.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "SafePal"
     },
     {
       "name": "MetaWise",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/wise.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "Wise"
     },
     {
       "name": "MetaPaypal",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/paypal.list",
-      "format": "classical-text"
+      "format": "classical-text",
+      "service": "PayPal"
     },
     {
       "name": "BM7Binance",
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Binance/Binance_No_Resolve.yaml",
-      "format": "clash-yaml"
+      "format": "clash-yaml",
+      "service": "Binance"
     },
     {
       "name": "BM7PayPal",
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal_No_Resolve.yaml",
-      "format": "clash-yaml"
+      "format": "clash-yaml",
+      "service": "PayPal"
+    },
+    {
+      "name": "BM7OKX",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OKX/OKX_No_Resolve.yaml",
+      "format": "clash-yaml",
+      "service": "OKX"
     }
   ]
 }

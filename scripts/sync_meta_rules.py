@@ -19,7 +19,7 @@ ALLOWED_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
 # Shared meta.com/atmeta.com are retained for non-AI apps; AI priority is critical.
 AI_SUFFIXES = {
     "meta.ai", "metaaiusercontent.com", "metaaivm.com",
-    "llama.com", "llamameta.net", "muse.ai",
+    "llama.com", "llamameta.net", "muse.ai", "vibes.ai",
 }
 AI_EXACT = {
     "ai.meta.com", "aidemos.meta.com",

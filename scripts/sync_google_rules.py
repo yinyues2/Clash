@@ -25,7 +25,9 @@ AI_SUFFIXES = {
     "makersuite.google.com", "flow.google", "flow.google.com",
     "jules.google", "jules.google.com", "antigravity.google",
     "antigravity-unleash.goog", "ai.studio", "notebooklm.google.com",
-    "opal.google", "stitch.withgoogle.com",
+    "opal.google", "stitch.withgoogle.com", "deepmind.google", "gemma.ai",
+    "notebook.google", "notebook.google.com", "notebooklm.google",
+    "labs.google", "labs.google.com", "opal.google.com",
 }
 AI_EXACT = {
     "aida.googleapis.com", "generativelanguage.googleapis.com",
@@ -42,7 +44,7 @@ AI_EXACT = {
     "appsgenaiserver-pa.clients.google.com",
     "appsgenaiserver-pa.clients6.google.com",
     "appsgenaiserver-pa.googleapis.com",
-    "geller-pa.googleapis.com",
+    "geller-pa.googleapis.com", "labstailwind.pa.googleapis.com",
 }
 REQUIRED = {
     "DOMAIN-SUFFIX,google.com",

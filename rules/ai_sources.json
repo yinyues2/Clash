@@ -81,43 +81,6 @@
       "name": "GoogleAI",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list",
       "format": "classical-text",
-      "include_domains": [
-        "ai.google.dev",
-        "alkalicore-pa.clients6.google.com",
-        "alkalimakersuite-pa.clients6.google.com",
-        "webchannel-alkalimakersuite-pa.clients6.google.com",
-        "geminiweb-pa.clients.google.com",
-        "geminiweb-pa.clients6.google.com",
-        "appsgenaiserver-pa.clients.google.com",
-        "appsgenaiserver-pa.clients6.google.com",
-        "appsgenaiserver-pa.googleapis.com",
-        "cloudaicompanion.googleapis.com",
-        "cloudcode-pa.googleapis.com",
-        "daily-cloudcode-pa.googleapis.com",
-        "antigravity-pa.googleapis.com",
-        "antigravity.googleapis.com",
-        "antigravity-unleash.goog",
-        "antigravity.google",
-        "flow.google",
-        "flow.google.com",
-        "generativeai.google",
-        "ai.studio",
-        "jules.google",
-        "jules.google.com",
-        "gemini.google",
-        "gemini.google.com",
-        "aistudio.google.com",
-        "makersuite.google.com",
-        "robinfrontend-pa.googleapis.com",
-        "aisandbox-pa.googleapis.com",
-        "aicode.googleapis.com",
-        "aida.googleapis.com",
-        "proactivebackend-pa.googleapis.com",
-        "generativelanguage.googleapis.com",
-        "geller-pa.googleapis.com",
-        "gemini.gstatic.com",
-        "bard.google.com"
-      ],
       "required_domains": [
         "antigravity.google",
         "jules.google.com",
@@ -130,11 +93,6 @@
       "name": "xAI",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/xai.list",
       "format": "classical-text",
-      "include_domains": [
-        "grok.com",
-        "x.ai",
-        "grok.x.com"
-      ],
       "required_domains": [
         "grok.com",
         "x.ai"
@@ -172,6 +130,9 @@
         "meta.ai",
         "muse.ai",
         "ai.meta.com"
+      ],
+      "exclude_domains": [
+        "atmeta.com"
       ]
     },
     {
@@ -247,10 +208,6 @@
       "name": "Manus",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/manus.list",
       "format": "classical-text",
-      "include_domains": [
-        "manus.im",
-        "manuscdn.com"
-      ],
       "required_domains": [
         "manus.im",
         "manuscdn.com"

@@ -16,9 +16,9 @@
 
 ## 来源、许可及安全边界
 
-平台与审核域名白名单：rules/finance_sources.json。每天从 MetaCubeX/meta-rules-dat 的 cryptocurrency、交易所、钱包、Wise、PayPal 规则，及 blackmatrix7/ios_rule_script 的 Crypto、Binance、PayPal _No_Resolve.yaml 拉取，筛选、去重并生成两个输出。来源见清单。
+平台与审核域名白名单：rules/finance_sources.json。每天从 MetaCubeX/meta-rules-dat 的 cryptocurrency、交易所、钱包、Wise、PayPal 规则，及 blackmatrix7/ios_rule_script 的 Crypto、Binance、PayPal _No_Resolve.yaml 拉取，按专项来源与综合来源分别筛选、去重并生成两个输出。来源见清单。
 
-仅合并审核过的主域名和其子域名；上游其他交易所、相似钓鱼域名、广告 SDK、共享 CDN、银行、第三方身份验证或支付网关、IP 段、ASN、进程规则及 DOMAIN-KEYWORD 均不自动收录。每个服务经过核对的官方主域名作为保底规则。对于只有主域名来源的平台，不承诺 App 的所有第三方请求均能命中；新增跨域后端必须核对归属才能进入白名单。
+专项来源完整同步 DOMAIN / DOMAIN-SUFFIX（包括上游归类的第三方依赖），综合来源仅保留已选服务的审核域名。社区规则不代表官方域名认证；不自动加入 IP、ASN、进程或 DOMAIN-KEYWORD。每个服务经过核对的官方主域名作为保底规则。对于只有主域名来源的平台，不承诺 App 的所有第三方请求均能命中；新增跨域后端必须核对归属才能进入白名单。
 
 规则原作者：blackmatrix7 (GPL-2.0) 与 MetaCubeX (GPL-3.0)；版权归原作者。许可证副本见 licenses/ai-sync/GPL-2.0.txt 与 licenses/ai-sync/GPL-3.0.txt。
 

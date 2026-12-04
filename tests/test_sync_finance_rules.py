@@ -22,6 +22,8 @@ class FinanceRulesTests(unittest.TestCase):
             body = "DOMAIN-SUFFIX,bybit.com\nDOMAIN-SUFFIX,unrelated-bank.example\n"
             if source["format"] == "clash-yaml":
                 body = "payload:\n  - DOMAIN-SUFFIX,bybit.com\n  - DOMAIN-SUFFIX,unrelated-bank.example\n  - PROCESS-NAME,Binance.exe\n"
+            if source.get("service"):
+                body = body.replace("DOMAIN-SUFFIX,unrelated-bank.example", "DOMAIN-SUFFIX,bybit.com")
             self.responses[source["url"]] = body
 
     def run_sync(self):
@@ -39,6 +41,14 @@ class FinanceRulesTests(unittest.TestCase):
         self.assertNotIn("DOMAIN-SUFFIX,unrelated-bank.example", a)
         self.assertNotIn("DOMAIN-SUFFIX,coinex.com", a)
         self.assertFalse(self.run_sync())
+
+    def test_dedicated_new_domain_not_filtered(self):
+        source = next(s for s in self.config["sources"] if s["name"] == "MetaOkx")
+        self.responses[source["url"]] = "DOMAIN-SUFFIX,okx.com\nDOMAIN-SUFFIX,okx.ac\nDOMAIN-SUFFIX,okx.cab\nDOMAIN-SUFFIX,okx.com.cdn.cloudflare.net\n"
+        self.run_sync()
+        rules = parse_text_rules((self.root / "Surge/Finance.list").read_text(), "Surge")
+        for domain in ("okx.ac", "okx.cab", "okx.com.cdn.cloudflare.net"):
+            self.assertIn("DOMAIN-SUFFIX," + domain, rules)
 
     def test_bad_upstream_keeps_previous_files(self):
         self.run_sync()
