@@ -272,6 +272,17 @@
         "cue.im",
         "manus.ai"
       ]
+    },
+    {
+      "name": "OpenRouter",
+      "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/openrouter.list",
+      "format": "classical-text",
+      "include_domains": [
+        "openrouter.ai"
+      ],
+      "required_domains": [
+        "openrouter.ai"
+      ]
     }
   ]
 }
