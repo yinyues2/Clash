@@ -11,7 +11,6 @@ payload:
   - DOMAIN-SUFFIX,duoyi.com             # duoyi
   - DOMAIN-SUFFIX,2980.com              # duoyi
   - DOMAIN-SUFFIX,tailscale.com         # tailscale
-  - DOMAIN-SUFFIX,kuromi.si             # own
-  - DOMAIN-SUFFIX,yecaoyun.com           # Yecaoyun
-  - DOMAIN-SUFFIX,alicdn.com           # Alibaba CDN
-  - DOMAIN-SUFFIX,aliyuncs.com         # Alibaba Cloud
+  - DOMAIN-SUFFIX,yecaoyun.com          # Yecaoyun
+  - DOMAIN-SUFFIX,alicdn.com            # Alibaba CDN
+  - DOMAIN-SUFFIX,aliyuncs.com          # Alibaba Cloud
