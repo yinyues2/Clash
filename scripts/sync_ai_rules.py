@@ -181,8 +181,8 @@ def load_sources(path):
     if not isinstance(config, dict) or set(config) != {'sources'}:
         raise SyncError('Source configuration must contain only sources')
     sources = config['sources']
-    if not isinstance(sources, list) or not 1 <= len(sources) <= 20:
-        raise SyncError('Expected 1 to 20 explicitly configured sources')
+    if not isinstance(sources, list) or not 1 <= len(sources) <= 40:
+        raise SyncError('Expected 1 to 40 explicitly configured sources')
     names, urls = set(), set()
     for source in sources:
         if not isinstance(source, dict) or not {'name', 'url'} <= set(source) or set(source) - {'name', 'url', 'format', 'include_domains', 'required_domains', 'exclude_domains', 'narrow_parent_suffixes', 'domain_only', 'exclude_exact_domains'}:
