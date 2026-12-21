@@ -283,6 +283,31 @@
       "required_domains": [
         "openrouter.ai"
       ]
+    },
+    {
+      "name": "Pickle",
+      "url": "https://raw.githubusercontent.com/Scu9277/Rule-Providers/main/Mihomo/21Proxy.list",
+      "format": "classical-text",
+      "domain_only": true,
+      "include_domains": [
+        "pickle.com",
+        "pickle.ai",
+        "picklemem.com",
+        "d3h202kifjtcwm.cloudfront.net",
+        "d1w82wb16pm6sy.cloudfront.net",
+        "df8ww7ecrf78h.cloudfront.net",
+        "pickle-u5w3ao7e.livekit.cloud",
+        "stt-rt.soniox.com",
+        "pickle-ai.vercel.app",
+        "interactive-character-five.vercel.app",
+        "interactive-character-alpha.vercel.app"
+      ],
+      "required_domains": [
+        "pickle.com",
+        "pickle.ai",
+        "picklemem.com",
+        "pickle-u5w3ao7e.livekit.cloud"
+      ]
     }
   ]
 }
