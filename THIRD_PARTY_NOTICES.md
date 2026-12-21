@@ -7,6 +7,7 @@ Clash 和 Surge AI 文件只使用 `rules/ai_sources.json` 中经过审核的上
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | OpenAI、Claude、Gemini、Copilot、Tencent（WorkBuddy 范围） | [GPL-2.0](https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE) | [GPL-2.0.txt](licenses/ai-sync/GPL-2.0.txt) |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | OpenAI、Anthropic、Google Gemini、xAI、Cursor、GitHub Copilot、Windsurf、国产 AI（WorkBuddy 范围） | [GPL-3.0](https://github.com/MetaCubeX/meta-rules-dat/blob/master/LICENSE) | [GPL-3.0.txt](licenses/ai-sync/GPL-3.0.txt) |
 | [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) | Microsoft Copilot、Meta AI / Muse、OpenCode | [MIT](https://github.com/VPSDance/ai-proxy-rules/blob/main/LICENSE) | [MIT.txt](licenses/ai-sync/MIT.txt) |
+| [Scu9277/Rule-Providers](https://github.com/Scu9277/Rule-Providers) | Pickle（仅审核通过的服务及固定依赖域名） | [GPL-3.0](https://github.com/Scu9277/Rule-Providers/blob/main/LICENSE) | [GPL-3.0.txt](licenses/ai-sync/GPL-3.0.txt) |
 
 已停止引用 Sukka 综合 AI 源；仓库中若仍存有此前的 AGPL 许可证副本，仅作为历史留存。
 
